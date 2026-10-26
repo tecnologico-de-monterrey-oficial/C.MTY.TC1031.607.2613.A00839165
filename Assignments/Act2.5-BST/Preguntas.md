@@ -1,0 +1,11 @@
+Preguntas de Reflexión 
+3. ¿Qué aprendiste al implementar estos métodos más complejos?
+La implementación de height, ancestors y whatLevelAmI reforzó la comprensión de la propiedad fundamental del BST (O(log n) en promedio). Para height, el aprendizaje principal fue cómo la recursión descompone el problema calculando la profundidad máxima de los subárboles izquierdo y derecho. Para ancestors y whatLevelAmI, se apreció cómo el camino de búsqueda desde la raíz permite registrar la trayectoria de los nodos padres o contabilizar los pasos (niveles) sin necesidad de punteros hacia arriba. También se consolidó el uso de una cola FIFO (std::queue) para realizar el recorrido por niveles (Breadth-First Search).
+4. ¿Qué tan útil fue Copilot en esta actividad?
+GitHub Copilot funcionó como un asistente eficiente para acelerar la escritura de código repetitivo (como las estructuras de los menús en main.cpp y la declaración inicial de prototipos).
+5. ¿Hubo momentos en los que Copilot no te dio la solución correcta? ¿Cómo lo resolviste?
+Sí, en casos como la gestión de casos límite en la función ancestors (imprimir nodos inexistentes o el comportamiento al consultar la raíz) y en el manejo de casos especiales al eliminar nodos con dos hijos en remove, Copilot generaba soluciones incompletas o que no respetaban la especificación exacta de la interfaz requerida. 
+6. ¿Consideras que usar Copilot te ayuda a aprender o puede limitar tu comprensión si se usa mal?
+Copilot ayuda al aprendizaje cuando se utiliza como una herramienta de autocompletado y consulta rápida para reducir sintaxis repetitiva. Sin embargo, puede limitar la comprensión si el programador acepta sugerencias a ciegas sin analizar la lógica algorítmica subyacente. La clave está en entender la teoría de la estructura de datos antes de evaluar las sugerencias del asistente.
+7. ¿Qué harías diferente la próxima vez para aprender más?
+Para futuras actividades, escribiría primero los algoritmos complejos y los casos de prueba en pseudocódigo o diagramas de árbol a mano antes de consultar o activar sugerencias automatizadas. 
