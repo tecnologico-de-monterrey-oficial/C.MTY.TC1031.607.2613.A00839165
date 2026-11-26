@@ -37,7 +37,7 @@ int main() {
     int option = 0;
 
     while (option != 7) {
-        cout << "\n--- MENU ARBOL HEAP (FILA PRIORIZADA) ---" << endl;
+        cout << "\nMENU ARBOL HEAP" << endl;
         cout << "1. Insertar valor (push) en MaxHeap o MinHeap" << endl;
         cout << "2. Eliminar el tope (pop)" << endl;
         cout << "3. Consultar el tope (top)" << endl;
