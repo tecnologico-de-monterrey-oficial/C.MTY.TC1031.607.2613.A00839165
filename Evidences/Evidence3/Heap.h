@@ -101,7 +101,7 @@ void Heap<T, Compare>::push(const T& data) {
 template <typename T, typename Compare>
 T Heap<T, Compare>::pop() {
     if (heap.empty()) {
-        throw std::out_of_range("El Heap está vacío");
+        throw std::out_of_range("El Heap esta vacio");
     }
     T data = heap[0];
     heap[0] = heap.back();
@@ -115,7 +115,7 @@ T Heap<T, Compare>::pop() {
 template <typename T, typename Compare>
 T Heap<T, Compare>::top() const {
     if (heap.empty()) {
-        throw std::out_of_range("El Heap está vacío");
+        throw std::out_of_range("El Heap esta vacio");
     }
     return heap[0];
 }
@@ -130,7 +130,7 @@ int Heap<T, Compare>::size() const {
     return static_cast<int>(heap.size());
 }
 
-// Altura medida en aristas (-1 si está vacío, 0 si solo tiene raíz)
+// Altura medida en aristas (-1 si esta vacio, 0 si solo tiene raiz)
 template <typename T, typename Compare>
 int Heap<T, Compare>::height() const {
     if (heap.empty()) {
@@ -172,7 +172,7 @@ void Heap<T, Compare>::printTree(int index, int space) const {
     printTree(2 * index + 1, space);
 }
 
-// Función HeapSort utilizando la propia clase Heap
+// Funcion HeapSort utilizando la propia clase Heap
 template <typename T, typename Compare = std::less<T>>
 std::vector<T> heapSort(const std::vector<T>& data, long long* totalComparisons = nullptr, int* finalHeapHeight = nullptr) {
     Heap<T, Compare> h;

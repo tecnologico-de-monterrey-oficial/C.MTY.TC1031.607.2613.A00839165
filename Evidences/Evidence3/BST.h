@@ -123,7 +123,7 @@ bool BST<T>::empty() const {
     return root == nullptr;
 }
 
-// Altura medida en aristas (-1 si está vacío, 0 si solo tiene raíz)
+// Altura medida en aristas (-1 si esta vacio, 0 si solo tiene raiz)
 template <typename T>
 int BST<T>::height(NodeT<T>* node) const {
     if (node == nullptr) {
@@ -202,7 +202,7 @@ void BST<T>::visit(int option) const {
         case 2: inOrder(root); break;
         case 3: postOrder(root); break;
         case 4: levelByLevel(root); break;
-        default: std::cout << "Opción de recorrido inválida."; break;
+        default: std::cout << "Opcion de recorrido invalida."; break;
     }
     std::cout << std::endl;
 }
@@ -227,7 +227,7 @@ void BST<T>::printTree(NodeT<T>* node, std::string prefix, bool isRight, bool is
 template <typename T>
 void BST<T>::print() const {
     if (root == nullptr) {
-        std::cout << "(Árbol vacío)" << std::endl;
+        std::cout << "(Arbol vacio)" << std::endl;
         return;
     }
     printTree(root, "", false, true);

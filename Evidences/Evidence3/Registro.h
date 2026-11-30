@@ -25,7 +25,7 @@ struct Registro {
     // Convierte y valida una IPv4 en entero de 32 bits
     static bool parseIPv4(const std::string& ip, uint32_t& outIpNum, std::string& errorReason) {
         if (ip.empty()) {
-            errorReason = "IP vacía";
+            errorReason = "IP vacia";
             return false;
         }
 
@@ -36,12 +36,12 @@ struct Registro {
         for (size_t i = 0; i <= ip.size(); i++) {
             if (i == ip.size() || ip[i] == '.') {
                 if (octetIdx >= 4) {
-                    errorReason = "IP con más de 4 octetos";
+                    errorReason = "IP con mas de 4 octetos";
                     return false;
                 }
                 std::string part = ip.substr(start, i - start);
                 if (part.empty() || part.size() > 3) {
-                    errorReason = "Octeto de IP vacío o con longitud inválida";
+                    errorReason = "Octeto de IP vacio o con longitud invalida";
                     return false;
                 }
                 if (part.size() > 1 && part[0] == '0') {
@@ -50,7 +50,7 @@ struct Registro {
                 }
                 for (char c : part) {
                     if (!std::isdigit(static_cast<unsigned char>(c))) {
-                        errorReason = "IP contiene caracteres no numéricos";
+                        errorReason = "IP contiene caracteres no numericos";
                         return false;
                     }
                 }
@@ -111,12 +111,12 @@ struct Registro {
 
     static bool parseTime(const std::string& t, int& h, int& min, int& sec, std::string& errorReason) {
         if (t.size() != 8 || t[2] != ':' || t[5] != ':') {
-            errorReason = "Formato de hora inválido (esperado HH:MM:SS)";
+            errorReason = "Formato de hora invalido (esperado HH:MM:SS)";
             return false;
         }
         for (int i : {0, 1, 3, 4, 6, 7}) {
             if (!std::isdigit(static_cast<unsigned char>(t[i]))) {
-                errorReason = "Hora contiene caracteres no numéricos";
+                errorReason = "Hora contiene caracteres no numericos";
                 return false;
             }
         }
@@ -125,7 +125,7 @@ struct Registro {
         sec = std::stoi(t.substr(6, 2));
 
         if (h < 0 || h > 23 || min < 0 || min > 59 || sec < 0 || sec > 59) {
-            errorReason = "Hora fuera de rango válido";
+            errorReason = "Hora fuera de rango valido";
             return false;
         }
         return true;
@@ -144,16 +144,16 @@ struct Registro {
     ) {
         int mNum = monthToInt(mStr);
         if (mNum == -1) {
-            errorReason = "Mes inválido (" + mStr + ")";
+            errorReason = "Mes invalido (" + mStr + ")";
             return false;
         }
         if (y < 1970 || y > 2100) {
-            errorReason = "Año fuera de rango razonable";
+            errorReason = "Anio fuera de rango razonable";
             return false;
         }
         int maxDays = daysInMonth(mNum, y);
         if (d < 1 || d > maxDays) {
-            errorReason = "Día inválido para el mes/año indicado";
+            errorReason = "Dia invalido para el mes/anio indicado";
             return false;
         }
 
@@ -168,7 +168,7 @@ struct Registro {
         }
 
         if (msg.empty()) {
-            errorReason = "Mensaje vacío";
+            errorReason = "Mensaje vacio";
             return false;
         }
 
@@ -194,7 +194,7 @@ struct Registro {
         return oss.str();
     }
 
-    // Criterio global: IP (numérica) -> Fecha (año, mes, día) -> Hora -> Mensaje
+    // Criterio global: IP (numerica) -> Fecha (ano, mes, dia) -> Hora -> Mensaje
     bool operator<(const Registro& other) const {
         if (ipNum != other.ipNum) return ipNum < other.ipNum;
         if (year != other.year) return year < other.year;
