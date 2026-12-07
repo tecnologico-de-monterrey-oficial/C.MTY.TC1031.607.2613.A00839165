@@ -120,7 +120,7 @@ inline ResumenCarga cargarCSV(const std::string& nombreArchivo, GraphEuropa& gra
         }
     }
 
-    std::cout << "=== REPORTE DE VALIDACION DE " << nombreArchivo << " ===\n";
+    std::cout << "REPORTE DE VALIDACION DE " << nombreArchivo << " \n";
 
     while (std::getline(archivo, linea)) {
         numLinea++;

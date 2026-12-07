@@ -82,6 +82,11 @@ void probarGrafoManualYDijkstra() {
     g.agregarArista(idxB, {idxD, true, 60, 100, true, 120, 150});
     g.agregarArista(idxC, {idxD, true, 30, 50, true, 40, 50});
 
+    std::vector<AristaEuropa> vecinosA = g.obtenerVecinosOrdenados(idxA);
+    assert(vecinosA.size() == 2);
+    assert(vecinosA[0].destino == idxC);
+    assert(vecinosA[1].destino == idxB);
+
     ResultadoDijkstra trenCorta = g.dijkstra(idxA, idxD, MedioTransporte::TREN, MetricaRuta::DISTANCIA);
     assert(trenCorta.alcanzable);
     assert(trenCorta.distanciaTotalKm == 130);

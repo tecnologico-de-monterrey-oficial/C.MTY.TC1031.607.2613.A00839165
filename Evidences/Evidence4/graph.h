@@ -151,7 +151,7 @@ public:
     // Devuelve los vecinos de un vértice ordenados alfabéticamente
     std::vector<AristaEuropa> obtenerVecinosOrdenados(int u) const {
         ComparadorArista comp{&nombresNormalizados, &nombresOriginales};
-        return heapSort<AristaEuropa, ComparadorArista>(adjList[u], nullptr);
+        return heapSort<AristaEuropa, ComparadorArista>(adjList[u], nullptr, nullptr, comp);
     }
 
     // Opción 2: Imprime lista de adyacencias y genera output602-2.out

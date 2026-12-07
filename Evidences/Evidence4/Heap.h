@@ -174,8 +174,8 @@ void Heap<T, Compare>::printTree(int index, int space) const {
 
 // Funcion HeapSort utilizando la propia clase Heap
 template <typename T, typename Compare = std::less<T>>
-std::vector<T> heapSort(const std::vector<T>& data, long long* totalComparisons = nullptr, int* finalHeapHeight = nullptr) {
-    Heap<T, Compare> h;
+std::vector<T> heapSort(const std::vector<T>& data, long long* totalComparisons = nullptr, int* finalHeapHeight = nullptr, const Compare& comparator = Compare()) {
+    Heap<T, Compare> h(comparator);
     for (size_t i = 0; i < data.size(); i++) {
         h.push(data[i]);
     }
